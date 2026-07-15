@@ -1,0 +1,18 @@
+:host {
+  display: block;
+  min-height: 100svh;
+  animation: page-in 480ms var(--ease-out) both;
+}
+
+main {
+  min-height: calc(100svh - 4.5rem);
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

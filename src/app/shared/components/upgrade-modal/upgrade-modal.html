@@ -1,0 +1,17 @@
+@if (open()) {
+  <div class="overlay" role="dialog" aria-modal="true" aria-labelledby="upgrade-title">
+    <div class="panel">
+      <button type="button" class="close" (click)="closed.emit()" aria-label="Close">×</button>
+      <p class="eyebrow">Free limit reached</p>
+      <h2 id="upgrade-title">Unlock unlimited {{ feature() }}</h2>
+      <p class="copy">
+        Free accounts get one agent suggestion and one indicator run. Upgrade to Pro for unlimited AI
+        indication powered by Claude and Ollama.
+      </p>
+      <div class="actions">
+        <a routerLink="/pricing" class="primary" (click)="closed.emit()">View pricing</a>
+        <button type="button" class="secondary" (click)="closed.emit()">Maybe later</button>
+      </div>
+    </div>
+  </div>
+}

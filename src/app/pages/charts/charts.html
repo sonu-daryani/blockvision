@@ -1,0 +1,98 @@
+<section class="charts">
+  <header class="head">
+    <div>
+      <p class="eyebrow">Chart desk</p>
+      <h1>Trading views</h1>
+      <p class="sub">
+        Switch candles, Heikin Ashi, line, area, or volume — live Binance OHLC for
+        {{ market.selectedSymbol() }}.
+      </p>
+    </div>
+    <div class="head-actions">
+      <button type="button" class="ghost" [disabled]="loading()" (click)="reload()">
+        {{ loading() ? 'Refreshing…' : 'Refresh' }}
+      </button>
+      <span class="live-flag" [class.on]="live() && market.klineConnected()">
+        <i></i>
+        {{ live() && market.klineConnected() ? 'WebSocket live' : 'Connecting…' }}
+      </span>
+      <a routerLink="/indication" class="link">AI indication →</a>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <label class="field pair-field">
+      Pair
+      <span class="pair-control">
+        <app-coin-icon [symbol]="market.selectedSymbol()" [size]="24" />
+        <select [ngModel]="market.selectedSymbol()" (ngModelChange)="setSymbol($event)">
+          @for (pair of market.pairs; track pair.symbol) {
+            <option [value]="pair.symbol">{{ pair.label }} · {{ pair.symbol }}</option>
+          }
+        </select>
+      </span>
+    </label>
+
+    <div class="seg" role="group" aria-label="Chart view">
+      @for (item of views; track item.id) {
+        <button
+          type="button"
+          [class.active]="view() === item.id"
+          (click)="setView(item.id)"
+        >
+          {{ item.label }}
+        </button>
+      }
+    </div>
+
+    <div class="seg intervals" role="group" aria-label="Timeframe">
+      @for (item of intervals; track item.id) {
+        <button
+          type="button"
+          [class.active]="interval() === item.id"
+          (click)="setInterval(item.id)"
+        >
+          {{ item.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="meta">
+    @if (ohlc(); as bar) {
+      <span>O <strong>{{ bar.o | number: '1.2-2' }}</strong></span>
+      <span>H <strong>{{ bar.h | number: '1.2-2' }}</strong></span>
+      <span>L <strong>{{ bar.l | number: '1.2-2' }}</strong></span>
+      <span>C <strong>{{ bar.c | number: '1.2-2' }}</strong></span>
+      <span>Vol <strong>{{ bar.v | number: '1.0-0' }}</strong></span>
+    }
+    @if (market.tickers()[market.selectedSymbol()]; as tick) {
+      <span
+        class="chg"
+        [class.up]="tick.priceChangePercent >= 0"
+        [class.down]="tick.priceChangePercent < 0"
+      >
+        24h {{ tick.priceChangePercent / 100 | percent: '1.2-2' }}
+      </span>
+    }
+    @if (lastUpdated(); as ts) {
+      <span class="stamp">Updated {{ ts.toLocaleTimeString() }}</span>
+    }
+  </div>
+
+  <div class="stage" [class.loading]="loading()">
+    <div #chartHost class="chart-host" role="img" [attr.aria-label]="view() + ' chart'"></div>
+    @if (loading()) {
+      <div class="loader" aria-hidden="true"><span></span></div>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <p class="hint">
+    History loads once via GraphQL. Candles stream in over Binance WebSocket — zoom and pan are
+    preserved while the latest bar updates live. Manual refresh keeps your current zoom.
+  </p>
+</section>

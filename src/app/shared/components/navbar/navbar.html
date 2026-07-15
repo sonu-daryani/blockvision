@@ -1,0 +1,64 @@
+<header class="nav" [class.open]="menuOpen()">
+  <div class="bar">
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">TradePulse</span>
+    </a>
+
+    <nav class="links desktop" aria-label="Primary">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/coins" routerLinkActive="active">Coins</a>
+      <a routerLink="/pricing" routerLinkActive="active">Pricing</a>
+      @if (auth.isAuthenticated()) {
+        <a routerLink="/live" routerLinkActive="active">Live</a>
+        <a routerLink="/charts" routerLinkActive="active">Charts</a>
+        <a routerLink="/indication" routerLinkActive="active">AI</a>
+      }
+    </nav>
+
+    <div class="actions desktop">
+      @if (auth.isAuthenticated()) {
+        <span class="plan-chip">{{ auth.plan() | titlecase }}</span>
+        <span class="user-name">{{ auth.user()?.name }}</span>
+        <button type="button" class="ghost" (click)="signOut()">Sign out</button>
+      } @else {
+        <a routerLink="/auth" [queryParams]="{ mode: 'signin' }" class="ghost-link">Sign in</a>
+        <a routerLink="/auth" [queryParams]="{ mode: 'signup' }" class="cta">Sign up</a>
+      }
+    </div>
+
+    <button
+      type="button"
+      class="burger"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobile-nav"
+      aria-label="Toggle menu"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  @if (menuOpen()) {
+    <div id="mobile-nav" class="drawer" (click)="closeMenu()">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/coins" routerLinkActive="active">Coins</a>
+      <a routerLink="/pricing" routerLinkActive="active">Pricing</a>
+      @if (auth.isAuthenticated()) {
+        <a routerLink="/live" routerLinkActive="active">Live</a>
+        <a routerLink="/charts" routerLinkActive="active">Charts</a>
+        <a routerLink="/indication" routerLinkActive="active">AI Indication</a>
+        <div class="drawer-foot">
+          <span class="plan-chip">{{ auth.plan() | titlecase }}</span>
+          <button type="button" class="ghost" (click)="signOut()">Sign out</button>
+        </div>
+      } @else {
+        <div class="drawer-foot">
+          <a routerLink="/auth" [queryParams]="{ mode: 'signin' }" class="ghost-link">Sign in</a>
+          <a routerLink="/auth" [queryParams]="{ mode: 'signup' }" class="cta">Sign up</a>
+        </div>
+      }
+    </div>
+  }
+</header>

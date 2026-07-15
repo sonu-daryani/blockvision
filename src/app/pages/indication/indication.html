@@ -1,0 +1,104 @@
+<section class="indication">
+  <header class="head">
+    <div>
+      <p class="eyebrow">AI Indication</p>
+      <h1>Technical bias + agent read</h1>
+      <p class="sub">
+        Credits: {{ usage.quota().indicatorsUsed }}/{{ formatLimit(usage.quota().indicatorsLimit) }}
+        indicator · {{ usage.quota().agentSuggestionsUsed }}/{{
+          formatLimit(usage.quota().agentSuggestionsLimit)
+        }}
+        agent suggestion
+      </p>
+    </div>
+    <label class="pair-select">
+      Pair
+      <span class="pair-control">
+        <app-coin-icon [symbol]="market.selectedSymbol()" [size]="24" />
+        <select
+          [ngModel]="market.selectedSymbol()"
+          (ngModelChange)="market.selectSymbol($event)"
+        >
+          @for (pair of market.pairs; track pair.symbol) {
+            <option [value]="pair.symbol">{{ pair.label }} ({{ pair.symbol }})</option>
+          }
+        </select>
+      </span>
+    </label>
+  </header>
+
+  <div class="grid">
+    <article>
+      <h2>Indicators</h2>
+      <p class="copy">RSI, SMA, EMA, and MACD derived from recent Binance 1m closes.</p>
+      <button type="button" class="primary" [disabled]="loadingIndicator()" (click)="runIndicator()">
+        {{ loadingIndicator() ? 'Computing…' : 'Run indicator analysis' }}
+      </button>
+
+      @if (indicator(); as ind) {
+        <div class="result">
+          <p class="signal" [attr.data-signal]="ind.signal">{{ ind.signal | titlecase }}</p>
+          <p>{{ ind.summary }}</p>
+          <dl>
+            <div><dt>RSI</dt><dd>{{ ind.rsi | number: '1.1-1' }}</dd></div>
+            <div><dt>SMA 20</dt><dd>{{ ind.sma20 | number: '1.2-2' }}</dd></div>
+            <div><dt>SMA 50</dt><dd>{{ ind.sma50 | number: '1.2-2' }}</dd></div>
+            <div><dt>MACD</dt><dd>{{ ind.macd | number: '1.4-4' }}</dd></div>
+            <div><dt>Trend</dt><dd>{{ ind.trend | titlecase }}</dd></div>
+          </dl>
+        </div>
+      }
+    </article>
+
+    <article>
+      <h2>Agent suggestion</h2>
+      <p class="copy">Choose Claude (cloud) or Ollama (local) for a short live-trade brief.</p>
+
+      <div class="provider">
+        <label>
+          <input type="radio" name="provider" [(ngModel)]="provider" value="claude" />
+          Claude
+        </label>
+        <label>
+          <input type="radio" name="provider" [(ngModel)]="provider" value="ollama" />
+          Ollama
+        </label>
+      </div>
+
+      @if (provider === 'ollama') {
+        <label class="model">
+          Ollama model
+          <input [(ngModel)]="ollamaModel" name="ollamaModel" placeholder="llama3.2" />
+        </label>
+      }
+
+      <button type="button" class="primary" [disabled]="loadingAgent()" (click)="runAgent()">
+        {{ loadingAgent() ? 'Asking agent…' : 'Get agent suggestion' }}
+      </button>
+
+      @if (analysis(); as a) {
+        <div class="result agent">
+          <p class="meta">{{ a.provider | titlecase }} · {{ a.model }}</p>
+          <pre>{{ a.content }}</pre>
+        </div>
+      }
+    </article>
+  </div>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  @if (!auth.isPaid()) {
+    <p class="hint">
+      After your free credits, TradePulse asks you to move to a paid plan for more agent and indicator runs.
+      Live price updates stay available on free.
+    </p>
+  }
+</section>
+
+<app-upgrade-modal
+  [open]="showUpgrade()"
+  [feature]="upgradeFeature()"
+  (closed)="showUpgrade.set(false)"
+/>

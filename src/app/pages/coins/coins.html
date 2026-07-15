@@ -1,0 +1,91 @@
+<section class="coins">
+  <header class="head">
+    <div>
+      <p class="eyebrow">Markets</p>
+      <h1>Coins</h1>
+      <p class="sub">Browse live USDT pairs, sort by move or volume, then jump into charts.</p>
+    </div>
+    <div class="status" [class.on]="market.connected()">
+      <span class="dot"></span>
+      {{ market.connected() ? 'Live · ' + market.tickCount() + ' ticks' : 'Connecting…' }}
+    </div>
+  </header>
+
+  <div class="controls">
+    <label class="search">
+      <span class="sr-only">Search coins</span>
+      <input
+        type="search"
+        placeholder="Search BTC, Ethereum, SOL…"
+        [ngModel]="query()"
+        (ngModelChange)="query.set($event)"
+      />
+    </label>
+    <div class="sorts" role="group" aria-label="Sort coins">
+      <button type="button" [class.active]="sortKey() === 'volume'" (click)="setSort('volume')">
+        Volume
+      </button>
+      <button type="button" [class.active]="sortKey() === 'change'" (click)="setSort('change')">
+        Change
+      </button>
+      <button type="button" [class.active]="sortKey() === 'price'" (click)="setSort('price')">
+        Price
+      </button>
+      <button type="button" [class.active]="sortKey() === 'name'" (click)="setSort('name')">
+        Name
+      </button>
+    </div>
+  </div>
+
+  <div class="table-wrap" role="table" aria-label="Coin list">
+    <div class="thead" role="row">
+      <button type="button" role="columnheader" (click)="setSort('name')">Coin</button>
+      <button type="button" role="columnheader" (click)="setSort('price')">Price</button>
+      <button type="button" role="columnheader" (click)="setSort('change')">24h</button>
+      <button type="button" role="columnheader" class="hide-sm" (click)="setSort('volume')">
+        Volume
+      </button>
+      <span role="columnheader" class="hide-sm">Actions</span>
+    </div>
+
+    @for (row of rows(); track row.pair.symbol; let i = $index) {
+      <article class="row" role="row" [style.--i]="i">
+        <div class="coin" role="cell">
+          <app-coin-icon [symbol]="row.pair.base" [size]="34" />
+          <div>
+            <strong>{{ row.pair.base }}</strong>
+            <small>{{ row.pair.label }}</small>
+          </div>
+        </div>
+        <div class="price" role="cell">
+          {{ row.tick?.price ? (row.tick!.price | currency: 'USD' : 'symbol' : '1.2-6') : '—' }}
+        </div>
+        <div
+          class="chg"
+          role="cell"
+          [class.up]="(row.tick?.priceChangePercent ?? 0) >= 0"
+          [class.down]="(row.tick?.priceChangePercent ?? 0) < 0"
+        >
+          {{
+            row.tick ? (row.tick.priceChangePercent / 100 | percent: '1.2-2') : '—'
+          }}
+        </div>
+        <div class="vol hide-sm" role="cell">
+          {{ row.tick?.quoteVolume ? (row.tick!.quoteVolume | number: '1.0-0') : '—' }}
+        </div>
+        <div class="actions" role="cell">
+          <button type="button" class="text" (click)="openCharts(row.pair.symbol)">Chart</button>
+          <button type="button" class="text" (click)="openLive(row.pair.symbol)">Live</button>
+        </div>
+      </article>
+    } @empty {
+      <p class="empty">No coins match “{{ query() }}”.</p>
+    }
+  </div>
+
+  <p class="hint">
+    {{ rows().length }} pairs shown.
+    <a routerLink="/pricing">Compare plans</a>
+    for unlimited AI indication after you explore the tape.
+  </p>
+</section>

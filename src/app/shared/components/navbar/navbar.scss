@@ -1,0 +1,220 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(16px) saturate(1.15);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem clamp(1rem, 4vw, 3rem);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-mark {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 0.28rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+}
+
+.links.desktop {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+}
+
+.links.desktop a {
+  position: relative;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.94rem;
+  font-weight: 500;
+  padding: 0.25rem 0;
+}
+
+.links.desktop a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.15rem;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease-out);
+}
+
+.links.desktop a:hover,
+.links.desktop a.active {
+  color: var(--ink);
+}
+
+.links.desktop a.active::after,
+.links.desktop a:hover::after {
+  transform: scaleX(1);
+}
+
+.actions.desktop {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.plan-chip {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.28rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  color: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.user-name {
+  display: none;
+  color: var(--muted);
+  font-size: 0.88rem;
+  max-width: 12ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ghost,
+.ghost-link,
+.cta {
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.5rem 0.95rem;
+}
+
+.ghost,
+.ghost-link {
+  background: transparent;
+  color: var(--ink);
+}
+
+.cta {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.burger {
+  display: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  place-items: center;
+  gap: 6px;
+  padding: 0;
+}
+
+.burger span {
+  display: block;
+  width: 1.25rem;
+  height: 2px;
+  background: var(--ink);
+  transition: transform 200ms ease;
+}
+
+.nav.open .burger span:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.nav.open .burger span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+.drawer {
+  display: none;
+  flex-direction: column;
+  padding: 0.35rem clamp(1rem, 4vw, 3rem) 1rem;
+  background: color-mix(in srgb, var(--surface) 96%, white);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 6%, transparent);
+  animation: drop 220ms var(--ease-out);
+}
+
+.drawer a {
+  text-decoration: none;
+  color: var(--ink);
+  padding: 0.85rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 6%, transparent);
+  font-weight: 500;
+}
+
+.drawer a.active {
+  color: var(--accent-ink);
+}
+
+.drawer-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 0.9rem;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 960px) {
+  .user-name {
+    display: inline;
+  }
+}
+
+@media (max-width: 880px) {
+  .bar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .links.desktop,
+  .actions.desktop {
+    display: none;
+  }
+
+  .burger {
+    display: grid;
+  }
+
+  .nav.open .drawer {
+    display: flex;
+  }
+}

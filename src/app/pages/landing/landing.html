@@ -1,0 +1,154 @@
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="grid-wash"></div>
+  </div>
+
+  <div class="hero-wrap">
+    <p class="brand-hero">TradePulse</p>
+
+    <div class="hero-stage">
+      <div class="hero-copy">
+        <h1>Live markets. Sharp AI bias.</h1>
+        <p class="lede">
+          Stream public exchange ticks, open trading charts, and ask Claude or Ollama for a concise
+          read when you need clarity.
+        </p>
+        <div class="cta-row">
+          <a routerLink="/auth" [queryParams]="{ mode: 'signup' }" class="btn primary">
+            Start free
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a routerLink="/coins" class="btn ghost">Browse coins</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-top">
+          <app-coin-icon symbol="BTC" [size]="28" />
+          <div class="visual-meta">
+            <span class="live-pill"><i></i> Live</span>
+            <span class="pair">BTC / USDT</span>
+          </div>
+        </div>
+        <p class="mock-price">$64,950.01</p>
+        <p class="mock-chg">+1.84% · 24h</p>
+        <svg class="chart" viewBox="0 0 560 180" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="heroFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0d9b78" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#0d9b78" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            class="area"
+            d="M0,130 C60,118 100,78 150,86 C210,96 250,42 300,52 C360,64 400,30 460,38 C500,44 530,18 560,22 L560,180 L0,180 Z"
+            fill="url(#heroFill)"
+          />
+          <path
+            class="line"
+            d="M0,130 C60,118 100,78 150,86 C210,96 250,42 300,52 C360,64 400,30 460,38 C500,44 530,18 560,22"
+            fill="none"
+            stroke="#0b7a5f"
+            stroke-width="2.5"
+          />
+        </svg>
+        <div class="ticker-rail">
+          @for (coin of featured.slice(1, 6); track coin.base) {
+            <span>
+              <app-coin-icon [symbol]="coin.base" [size]="16" />
+              {{ coin.base }}
+            </span>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section markets">
+  <div class="markets-head">
+    <h2>Markets ready when you are</h2>
+    <p>Browse major USDT pairs, then open live tape or charts in one jump.</p>
+  </div>
+  <div class="coin-strip" role="list">
+    @for (coin of featured; track coin.base; let i = $index) {
+      <a class="coin-chip" role="listitem" routerLink="/coins" [style.--i]="i">
+        <app-coin-icon [symbol]="coin.base" [size]="32" />
+        <span>
+          <strong>{{ coin.base }}</strong>
+          <small>{{ coin.label }}</small>
+        </span>
+      </a>
+    }
+  </div>
+  <a routerLink="/coins" class="text-link">View full coin list →</a>
+</section>
+
+<section class="section how">
+  <div class="section-intro">
+    <p class="eyebrow">Workflow</p>
+    <h2>From scan to signal in three moves</h2>
+    <p>A calm desk flow — watch freely after signup, spend AI credits deliberately.</p>
+  </div>
+  <ol class="flow">
+    <li style="--i: 0">
+      <span class="n">01</span>
+      <strong>Scan coins</strong>
+      <p>Sort movers by volume or change, then pick a pair.</p>
+    </li>
+    <li style="--i: 1">
+      <span class="n">02</span>
+      <strong>Watch the market</strong>
+      <p>Live prints, multi-view charts, and timeframes from 1m to 1D.</p>
+    </li>
+    <li style="--i: 2">
+      <span class="n">03</span>
+      <strong>Ask for bias</strong>
+      <p>Run RSI/MACD indication, then Claude or Ollama for a short plan.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="section tools">
+  <div class="tools-inner">
+    <div class="tool">
+      <h3>Live tape</h3>
+      <p>WebSocket quotes and prints that keep moving with the market.</p>
+    </div>
+    <div class="tool">
+      <h3>Trading charts</h3>
+      <p>Candles, Heikin Ashi, line, area, and volume without losing your zoom.</p>
+    </div>
+    <div class="tool">
+      <h3>AI indication</h3>
+      <p>One free indicator and agent read on Free — unlimited when you go Pro.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section plans">
+  <div class="plans-glow" aria-hidden="true"></div>
+  <div class="plans-inner">
+    <p class="eyebrow">Pricing</p>
+    <h2>Free to watch. Paid when signal matters.</h2>
+    <p>
+      Live coins and charts stay available after signup. Free includes one indicator and one agent
+      suggestion — Pro removes the cap.
+    </p>
+    <div class="cta-row">
+      <a routerLink="/pricing" class="btn primary">Compare plans <span class="arrow">→</span></a>
+      <a routerLink="/auth" [queryParams]="{ mode: 'signup' }" class="btn ghost">Create account</a>
+    </div>
+  </div>
+</section>
+
+<footer class="landing-foot">
+  <span class="brand-mini">TradePulse</span>
+  <nav>
+    <a routerLink="/coins">Coins</a>
+    <a routerLink="/pricing">Pricing</a>
+    <a routerLink="/auth" [queryParams]="{ mode: 'signin' }">Sign in</a>
+  </nav>
+</footer>

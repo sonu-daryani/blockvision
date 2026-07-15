@@ -1,0 +1,113 @@
+<section class="live">
+  <header class="head">
+    <div>
+      <p class="eyebrow">Live market desk</p>
+      <h1>Public exchange stream</h1>
+      <p class="sub">
+        Watching Binance tickers and prints. Signed in as {{ auth.user()?.name }} on the
+        {{ auth.plan() }} plan. Live WebSocket feed keeps quotes updating frequently.
+      </p>
+    </div>
+    <div class="status" [class.on]="market.connected()">
+      <span class="dot"></span>
+      {{ market.connected() ? 'Live · ' + market.tickCount() + ' ticks' : 'Reconnecting…' }}
+    </div>
+  </header>
+
+  <div class="pair-row" role="tablist" aria-label="Trading pairs">
+    @for (pair of market.pairs; track pair.symbol; let i = $index) {
+      @let tick = market.tickers()[pair.symbol];
+      <button
+        type="button"
+        class="pair"
+        [style.--i]="i"
+        [class.active]="market.selectedSymbol() === pair.symbol"
+        (click)="select(pair.symbol)"
+      >
+        <span class="sym-row">
+          <app-coin-icon [symbol]="pair.base" [size]="22" />
+          <span class="sym">{{ pair.base }}</span>
+        </span>
+        <span class="px">{{ tick?.price ? (tick!.price | number: '1.2-2') : '—' }}</span>
+        <span class="chg" [class.up]="(tick?.priceChangePercent ?? 0) >= 0" [class.down]="(tick?.priceChangePercent ?? 0) < 0">
+          {{ tick ? (tick.priceChangePercent / 100 | percent: '1.2-2') : '—' }}
+        </span>
+      </button>
+    }
+  </div>
+
+  <div class="desk">
+    <article class="focus">
+      <div class="focus-top">
+        <h2 class="focus-title">
+          <app-coin-icon [symbol]="market.selectedSymbol()" [size]="28" />
+          {{ market.selectedSymbol() }}
+        </h2>
+        <p
+          class="price"
+          [class.flash-up]="priceFlash() === 'up'"
+          [class.flash-down]="priceFlash() === 'down'"
+        >
+          {{ selected()?.price ? (selected()!.price | currency: 'USD') : '—' }}
+        </p>
+      </div>
+      <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+        <polyline [attr.points]="sparkPoints()" fill="none" stroke="currentColor" stroke-width="1.8" />
+      </svg>
+      <dl class="stats">
+        <div>
+          <dt>24h high</dt>
+          <dd>{{ selected()?.highPrice ? (selected()!.highPrice | number: '1.2-2') : '—' }}</dd>
+        </div>
+        <div>
+          <dt>24h low</dt>
+          <dd>{{ selected()?.lowPrice ? (selected()!.lowPrice | number: '1.2-2') : '—' }}</dd>
+        </div>
+        <div>
+          <dt>Volume</dt>
+          <dd>{{ selected()?.volume ? (selected()!.volume | number: '1.0-0') : '—' }}</dd>
+        </div>
+        <div>
+          <dt>Quote vol</dt>
+          <dd>{{ selected()?.quoteVolume ? (selected()!.quoteVolume | number: '1.0-0') : '—' }}</dd>
+        </div>
+      </dl>
+      <a routerLink="/charts" class="analyze">Open trading charts →</a>
+      <a routerLink="/indication" class="analyze subtle">AI indication →</a>
+    </article>
+
+    <article class="tape">
+      <div class="tape-head">
+        <h3>Recent prints</h3>
+        <p class="tape-note">Newest trades for {{ market.selectedSymbol() }}</p>
+      </div>
+
+      <div class="tape-legend" aria-hidden="true">
+        <span class="buy-key">Buy (market buy)</span>
+        <span class="sell-key">Sell (market sell)</span>
+      </div>
+
+      <div class="tape-cols" aria-hidden="true">
+        <span>Time</span>
+        <span>Price</span>
+        <span>Size</span>
+        <span>Side</span>
+      </div>
+
+      <ul>
+        @for (trade of market.trades(); track trade.time + '-' + trade.price + '-' + $index) {
+          <li [class.buy]="!trade.isBuyerMaker" [class.sell]="trade.isBuyerMaker">
+            <span class="t-time">{{ formatTime(trade.time) }}</span>
+            <span class="t-price">{{ trade.price | number: '1.2-2' }}</span>
+            <span class="t-size">{{ trade.quantity | number: '1.4-4' }}</span>
+            <span class="t-side" [attr.data-side]="trade.isBuyerMaker ? 'sell' : 'buy'">
+              {{ trade.isBuyerMaker ? 'SELL' : 'BUY' }}
+            </span>
+          </li>
+        } @empty {
+          <li class="empty">No prints yet — wait a moment for the live feed.</li>
+        }
+      </ul>
+    </article>
+  </div>
+</section>

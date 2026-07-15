@@ -1,0 +1,51 @@
+<section class="pricing">
+  <header class="intro">
+    <p class="eyebrow">Pricing</p>
+    <h1>Pick a plan that matches how often you need signal.</h1>
+    <p class="sub">
+      Live coins and charts stay available after signup. Free includes one indicator run and one agent
+      suggestion — Pro removes those limits.
+    </p>
+  </header>
+
+  <div class="plans">
+    @for (plan of plans; track plan.id; let i = $index) {
+      <article [class.highlight]="plan.highlighted" [style.--i]="i">
+        @if (plan.highlighted) {
+          <p class="badge">Most chosen</p>
+        }
+        <h2>{{ plan.name }}</h2>
+        <p class="price">
+          <span>{{ plan.price }}</span>
+          <small>{{ plan.period }}</small>
+        </p>
+        <p class="desc">{{ plan.description }}</p>
+        <ul>
+          @for (feature of plan.features; track feature) {
+            <li>{{ feature }}</li>
+          }
+        </ul>
+        <button
+          type="button"
+          class="cta"
+          [disabled]="isAuthed() && currentPlan() === plan.id"
+          (click)="choose(plan.id)"
+        >
+          {{ isAuthed() && currentPlan() === plan.id ? 'Current plan' : plan.cta }}
+        </button>
+      </article>
+    }
+  </div>
+
+  <div class="faq">
+    <p>
+      <strong>What stays free?</strong>
+      Coin listings, live tape, and chart views after you create an account.
+    </p>
+    <p>
+      <strong>Demo billing.</strong>
+      Pro and Elite upgrade instantly in this demo — no payment processor yet.
+      <a routerLink="/auth" [queryParams]="{ mode: 'signup' }">Create an account</a>
+    </p>
+  </div>
+</section>

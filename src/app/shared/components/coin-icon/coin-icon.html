@@ -1,0 +1,7 @@
+<span class="coin-icon" [style.--size.px]="size()" [attr.title]="label()">
+  @if (!failed()) {
+    <img [src]="src()" [alt]="label()" (error)="onError()" loading="lazy" decoding="async" />
+  } @else {
+    <span class="fallback" aria-hidden="true">{{ label().slice(0, 1) }}</span>
+  }
+</span>

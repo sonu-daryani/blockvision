@@ -1,0 +1,328 @@
+:host {
+  display: block;
+}
+
+.coins {
+  padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem;
+  max-width: 1120px;
+  margin: 0 auto;
+  animation: rise 480ms var(--ease-out) both;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+  color: var(--accent-ink);
+}
+
+h1 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  letter-spacing: -0.03em;
+}
+
+.sub {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 42ch;
+}
+
+.status {
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  background: var(--surface);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.status.on {
+  color: var(--accent-ink);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #9aa7a2;
+}
+
+.status.on .dot {
+  background: var(--accent);
+  animation: blink 1.6s ease infinite;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.search {
+  flex: 1 1 220px;
+}
+
+.search input {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  background: var(--surface);
+  padding: 0.75rem 0.9rem;
+  color: var(--ink);
+}
+
+.search input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.sorts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.25rem;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.sorts button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0.5rem 0.7rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.sorts button.active {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.table-wrap {
+  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.thead,
+.row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.4fr) 1fr 0.9fr 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.85rem 1rem;
+}
+
+.thead {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+}
+
+.thead button,
+.thead span {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  padding: 0;
+}
+
+.thead span {
+  cursor: default;
+}
+
+.row {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 6%, transparent);
+  animation: rise 420ms calc(var(--i, 0) * 28ms) var(--ease-out) both;
+  transition: background 160ms ease;
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.row:hover {
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+.coin {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.coin strong {
+  display: block;
+  font-size: 0.98rem;
+}
+
+.coin small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 16ch;
+}
+
+.price,
+.vol {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.chg {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.chg.up {
+  color: var(--accent-ink);
+}
+
+.chg.down {
+  color: var(--danger);
+}
+
+.actions {
+  display: flex;
+  gap: 0.55rem;
+  justify-content: flex-end;
+}
+
+.text {
+  border: 0;
+  background: transparent;
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  padding: 0.2rem 0;
+}
+
+.text:hover {
+  text-decoration: underline;
+}
+
+.empty {
+  margin: 0;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.hint {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.hint a {
+  color: var(--accent-ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 760px) {
+  .thead,
+  .row {
+    grid-template-columns: 1.3fr 1fr 0.85fr;
+  }
+
+  .hide-sm {
+    display: none !important;
+  }
+
+  .actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    padding-top: 0.15rem;
+  }
+
+  .row {
+    padding: 0.95rem 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .thead {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem 0.75rem;
+  }
+
+  .coin {
+    grid-column: 1 / 2;
+  }
+
+  .price {
+    grid-column: 2 / 3;
+    text-align: right;
+  }
+
+  .chg {
+    grid-column: 2 / 3;
+    text-align: right;
+    font-size: 0.9rem;
+  }
+
+  .actions {
+    grid-column: 1 / -1;
+  }
+}

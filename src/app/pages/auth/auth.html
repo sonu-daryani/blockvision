@@ -1,0 +1,57 @@
+<section class="auth">
+  <div class="panel">
+    <p class="brand">TradePulse</p>
+    <h1>{{ mode() === 'signup' ? 'Create your account' : 'Welcome back' }}</h1>
+    <p class="sub">
+      {{
+        mode() === 'signup'
+          ? 'Sign up to unlock live market updates. AI indication starts with one free credit.'
+          : 'Sign in to continue streaming live trades.'
+      }}
+    </p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" [class.active]="mode() === 'signin'" (click)="setMode('signin')">Sign in</button>
+      <button type="button" [class.active]="mode() === 'signup'" (click)="setMode('signup')">Sign up</button>
+    </div>
+
+    <form (ngSubmit)="submit()" novalidate>
+      @if (mode() === 'signup') {
+        <label>
+          Name
+          <input [(ngModel)]="name" name="name" autocomplete="name" required />
+        </label>
+      }
+
+      <label>
+        Email
+        <input [(ngModel)]="email" name="email" type="email" autocomplete="email" required />
+      </label>
+
+      <label>
+        Password
+        <input
+          [(ngModel)]="password"
+          name="password"
+          type="password"
+          [attr.autocomplete]="mode() === 'signup' ? 'new-password' : 'current-password'"
+          required
+          minlength="6"
+        />
+      </label>
+
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+
+      <button type="submit" class="submit">
+        {{ mode() === 'signup' ? 'Create account' : 'Sign in' }}
+      </button>
+    </form>
+
+    <p class="foot">
+      Prefer to browse plans first?
+      <a routerLink="/pricing">View pricing</a>
+    </p>
+  </div>
+</section>
