@@ -11,6 +11,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 const app = express();
+const PORT = process.env.PORT || 3001;
 const BINANCE_REST = 'https://api.binance.com/api/v3';
 
 app.use(cors({ origin: true }));
@@ -269,4 +270,7 @@ app.post('/api/analyze', async (req, res) => {
   }
 });
 
-export default app;
+app.listen(PORT, () => {
+  console.log(`TradePulse API listening on http://localhost:${PORT}`);
+  console.log(`GraphQL ready at http://localhost:${PORT}/graphql`);
+});

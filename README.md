@@ -1,45 +1,58 @@
 # TradePulse
 
-Angular 22 trading desk with live Binance streams, plan-gated AI indication (Claude + Ollama), auth, pricing, and charts.
+Angular 22 trading desk with live public market streams, plan-gated AI indication (Claude + Ollama), auth, and pricing.
 
 ## Features
 
-- Landing + pricing — Free / Pro / Elite
-- Sign in / Sign up — Local demo auth
-- Coins list with live prices and icons
-- Live desk — WebSocket tickers + trade prints
-- Charts — Candles / Heikin Ashi / Line / Area / Volume with zoom-safe live klines
-- AI Indication — RSI/MACD + Claude or Ollama (free credits gated)
+- **Landing + pricing** — Free / Pro / Elite plans
+- **Sign in / Sign up** — Local demo auth (browser storage)
+- **Live desk** — Binance public WebSocket tickers + trade prints (auth required)
+- **AI Indication** — RSI/MACD indicators + Claude or Ollama agent brief
+- **Free limits** — Unlimited live updates after signup; **1 indicator** and **1 agent suggestion**, then upgrade prompt
 
-## Local development
+## Quick start
 
-Requires Node.js 22+.
+Requires **Node.js 22+** (or Homebrew Node 25+).
 
 ```bash
+# Install dependencies
 npm install
 npm --prefix server install
 
-# Terminal 1 — API (GraphQL + market proxy + AI)
+# Optional: Claude key for real cloud analysis
+cp .env.example .env
+# edit .env and set ANTHROPIC_API_KEY
+
+# Terminal 1 — AI + market REST proxy
 npm run start:api
 
-# Terminal 2 — Angular
+# Terminal 2 — Angular app
 npm start
 ```
 
-App: http://localhost:4200  
-API: http://localhost:3001  
+Open http://localhost:4200
 
-Optional Claude key:
+### Ollama (optional local models)
 
 ```bash
-cp .env.example .env
-# set ANTHROPIC_API_KEY
+ollama serve
+ollama pull llama3.2
 ```
 
-## Deploy
+Select **Ollama** on the Indication page.
 
-- Frontend + serverless API: Vercel (`vercel.json`)
-- Production API routes share the same origin (`/api/*`, `/graphql`)
+## Demo billing
+
+Choosing **Pro** or **Elite** on Pricing upgrades the signed-in local account immediately (no payment processor).
+
+## API routes (proxy on :3001)
+
+| Route | Purpose |
+| --- | --- |
+| `GET /api/health` | Health + Claude config flag |
+| `GET /api/market/ticker` | Binance 24h ticker proxy |
+| `GET /api/market/klines` | Binance klines proxy |
+| `POST /api/analyze` | Claude or Ollama analysis |
 
 ## Disclaimer
 
