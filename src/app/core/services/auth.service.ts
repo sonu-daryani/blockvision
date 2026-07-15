@@ -1,8 +1,8 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { AuthSession, PlanTier, User } from '../models/trade.models';
 
-const SESSION_KEY = 'tradepulse_session';
-const USERS_KEY = 'tradepulse_users';
+const SESSION_KEY = 'blockvision_session';
+const USERS_KEY = 'blockvision_users';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {

@@ -2,7 +2,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { AuthService } from './auth.service';
 import { UsageQuota } from '../models/trade.models';
 
-const USAGE_KEY = 'tradepulse_usage';
+const USAGE_KEY = 'blockvision_usage';
 
 interface StoredUsage {
   userId: string;

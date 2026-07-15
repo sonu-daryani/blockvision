@@ -182,7 +182,7 @@ function mockAnalysis(label) {
 app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
-    service: 'tradepulse-ai',
+    service: 'blockvision-ai',
     claudeConfigured: !!process.env.ANTHROPIC_API_KEY,
     graphql: '/graphql',
     sse: '/api/market/sse',
@@ -271,6 +271,6 @@ app.post('/api/analyze', async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`TradePulse API listening on http://localhost:${PORT}`);
+  console.log(`BlockVision API listening on http://localhost:${PORT}`);
   console.log(`GraphQL ready at http://localhost:${PORT}/graphql`);
 });

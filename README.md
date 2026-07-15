@@ -1,4 +1,4 @@
-# TradePulse
+# BlockVision
 
 Angular 22 trading desk with live public market streams, plan-gated AI indication (Claude + Ollama), auth, and pricing.
 
