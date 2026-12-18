@@ -2,11 +2,25 @@
   "buildCommand": "ng build",
   "outputDirectory": "dist/trade-pulse/browser",
   "functions": {
-    "api/index.mjs": { "includeFiles": "server/**" }
+    "api/index.mjs": {
+      "includeFiles": "server/**"
+    }
   },
   "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/index.mjs" },
-    { "source": "/graphql", "destination": "/api/index.mjs" },
-    { "source": "/((?!api/|graphql).*)", "destination": "/index.html" }
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index.mjs"
+    },
+    {
+      "source": "/graphql",
+      "destination": "/api/index.mjs"
+    },
+    {
+      "source": "/((?!api/|graphql).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "regions": [
+    "fra1"
   ]
 }
