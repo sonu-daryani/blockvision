@@ -15,6 +15,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/coins/coins').then((m) => m.CoinsPage),
   },
   {
+    path: 'coins/:symbol',
+    loadComponent: () => import('./pages/coin-detail/coin-detail').then((m) => m.CoinDetailPage),
+  },
+  {
     path: 'auth',
     loadComponent: () => import('./pages/auth/auth').then((m) => m.AuthPage),
   },

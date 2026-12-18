@@ -1,6 +1,6 @@
 export const environment = {
-  production: false,
-  apiBaseUrl: 'http://localhost:3001',
+  production: true,
+  apiBaseUrl: '',
   binanceWsUrl: 'wss://stream.binance.com:9443/stream',
   binanceRestUrl: 'https://api.binance.com/api/v3',
   ollamaBaseUrl: 'http://localhost:11434',

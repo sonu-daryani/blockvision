@@ -1,0 +1,204 @@
+<section class="coin">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a routerLink="/coins">Coins</a>
+    <span>/</span>
+    <span>{{ pair()?.label }}</span>
+  </nav>
+
+  <header class="head">
+    <div class="ident">
+      <app-coin-icon [symbol]="pair()?.base ?? 'BTC'" [size]="52" />
+      <div>
+        <h1>
+          {{ pair()?.label }} <small>{{ pair()?.base }}/{{ pair()?.quote }}</small>
+        </h1>
+        @if (info(); as i) {
+          <span class="tag">{{ i.category }}</span>
+        }
+      </div>
+    </div>
+
+    <div class="quote">
+      <strong class="price">
+        {{ tick() ? (tick()!.price | currency: 'USD' : 'symbol' : '1.2-6') : '—' }}
+      </strong>
+      @if (tick(); as t) {
+        <span class="chg" [class.up]="t.priceChangePercent >= 0" [class.down]="t.priceChangePercent < 0">
+          {{ t.priceChangePercent / 100 | percent: '1.2-2' }} · 24h
+        </span>
+      }
+    </div>
+
+    <label class="switch">
+      <span>Switch coin</span>
+      <select [value]="symbol()" (change)="goTo($any($event.target).value)">
+        @for (p of market.pairs; track p.symbol) {
+          <option [value]="p.symbol" [selected]="p.symbol === symbol()">{{ p.label }} ({{ p.base }})</option>
+        }
+      </select>
+    </label>
+  </header>
+
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Date range">
+      @for (r of ranges; track r.id) {
+        <button type="button" [class.active]="range() === r.id" (click)="setRange(r.id)">
+          {{ r.label }}
+        </button>
+      }
+    </div>
+
+    <div class="seg" role="group" aria-label="Chart type">
+      @for (c of chartTypes; track c.id) {
+        <button type="button" [class.active]="chartType() === c.id" (click)="setType(c.id)">
+          {{ c.label }}
+        </button>
+      }
+    </div>
+
+    <div class="chips" role="group" aria-label="Overlays">
+      <button type="button" [class.on]="showVolume()" (click)="toggle('volume')">Volume</button>
+      <button type="button" class="sma20" [class.on]="showSma20()" (click)="toggle('sma20')">SMA 20</button>
+      <button type="button" class="sma50" [class.on]="showSma50()" (click)="toggle('sma50')">SMA 50</button>
+      <button type="button" class="ema21" [class.on]="showEma21()" (click)="toggle('ema21')">EMA 21</button>
+      <button type="button" [class.on]="logScale()" (click)="toggle('log')">Log scale</button>
+    </div>
+  </div>
+
+  <div class="meta">
+    @if (hover() ?? bars().at(-1); as b) {
+      <span>O <strong>{{ b.open | number: '1.2-6' }}</strong></span>
+      <span>H <strong>{{ b.high | number: '1.2-6' }}</strong></span>
+      <span>L <strong>{{ b.low | number: '1.2-6' }}</strong></span>
+      <span>C <strong>{{ b.close | number: '1.2-6' }}</strong></span>
+      <span>Vol <strong>{{ b.volume | number: '1.0-0' }}</strong></span>
+    }
+    <span class="stamp">{{ rangeConfig().candle }} candles</span>
+  </div>
+
+  <div class="stage" [class.loading]="loading()">
+    <div #chartHost class="chart-host" role="img" [attr.aria-label]="chartType() + ' chart of ' + symbol()"></div>
+    @if (loading()) {
+      <div class="loader" aria-hidden="true"><span></span></div>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <div class="grid">
+    <section class="card">
+      <h2>{{ rangeConfig().label === 'All' ? 'All time' : rangeConfig().label }} performance</h2>
+      @if (stats(); as s) {
+        <dl>
+          <div>
+            <dt>Change</dt>
+            <dd [class.up]="s.changePct >= 0" [class.down]="s.changePct < 0">
+              {{ s.changePct / 100 | percent: '1.2-2' }}
+            </dd>
+          </div>
+          <div>
+            <dt>Period high</dt>
+            <dd>{{ s.high | currency: 'USD' : 'symbol' : '1.2-6' }}</dd>
+          </div>
+          <div>
+            <dt>Period low</dt>
+            <dd>{{ s.low | currency: 'USD' : 'symbol' : '1.2-6' }}</dd>
+          </div>
+          <div>
+            <dt>From period high</dt>
+            <dd class="down">{{ s.fromHighPct / 100 | percent: '1.2-2' }}</dd>
+          </div>
+          <div>
+            <dt>High–low spread</dt>
+            <dd>{{ s.spreadPct / 100 | percent: '1.0-0' }}</dd>
+          </div>
+          <div>
+            <dt>Volatility per candle</dt>
+            <dd>{{ s.volatilityPct / 100 | percent: '1.2-2' }}</dd>
+          </div>
+          <div>
+            <dt>Avg volume per candle</dt>
+            <dd>{{ s.avgVolume | number: '1.0-0' }}</dd>
+          </div>
+          <div>
+            <dt>Candles</dt>
+            <dd>{{ s.candles }}</dd>
+          </div>
+        </dl>
+      } @else {
+        <p class="muted">Loading…</p>
+      }
+    </section>
+
+    <section class="card">
+      <h2>Last 24 hours</h2>
+      @if (tick(); as t) {
+        <dl>
+          <div>
+            <dt>Open</dt>
+            <dd>{{ t.openPrice | currency: 'USD' : 'symbol' : '1.2-6' }}</dd>
+          </div>
+          <div>
+            <dt>High</dt>
+            <dd>{{ t.highPrice | currency: 'USD' : 'symbol' : '1.2-6' }}</dd>
+          </div>
+          <div>
+            <dt>Low</dt>
+            <dd>{{ t.lowPrice | currency: 'USD' : 'symbol' : '1.2-6' }}</dd>
+          </div>
+          <div>
+            <dt>Volume ({{ pair()?.base }})</dt>
+            <dd>{{ t.volume | number: '1.0-0' }}</dd>
+          </div>
+          <div>
+            <dt>Volume (USDT)</dt>
+            <dd>{{ t.quoteVolume | number: '1.0-0' }}</dd>
+          </div>
+        </dl>
+      } @else {
+        <p class="muted">Waiting for the live feed…</p>
+      }
+    </section>
+
+    <section class="card">
+      <h2>Indicators <small>on {{ rangeConfig().candle }} candles</small></h2>
+      <dl>
+        <div>
+          <dt>RSI (14)</dt>
+          <dd>{{ signals().rsi | number: '1.1-1' }}</dd>
+        </div>
+        <div>
+          <dt>SMA 20 / 50</dt>
+          <dd>{{ signals().sma20 | number: '1.2-4' }} / {{ signals().sma50 | number: '1.2-4' }}</dd>
+        </div>
+        <div>
+          <dt>EMA 12 / 26</dt>
+          <dd>{{ signals().ema12 | number: '1.2-4' }} / {{ signals().ema26 | number: '1.2-4' }}</dd>
+        </div>
+        <div>
+          <dt>MACD</dt>
+          <dd>{{ signals().macd | number: '1.2-4' }}</dd>
+        </div>
+        <div>
+          <dt>Trend</dt>
+          <dd class="trend {{ signals().trend }}">{{ signals().trend }}</dd>
+        </div>
+      </dl>
+      <p class="note">Rule-based read of the chart above. Not financial advice.</p>
+    </section>
+
+    <section class="card about">
+      <h2>About {{ pair()?.label }}</h2>
+      @if (info(); as i) {
+        <p>{{ i.about }}</p>
+      }
+      <div class="links">
+        <button type="button" (click)="openIn('charts')">Full chart desk</button>
+        <button type="button" (click)="openIn('live')">Live trades</button>
+        <button type="button" (click)="openIn('indication')">AI indication</button>
+      </div>
+    </section>
+  </div>
+</section>

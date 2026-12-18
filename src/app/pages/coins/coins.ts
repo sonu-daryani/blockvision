@@ -7,7 +7,19 @@ import { AuthService } from '../../core/services/auth.service';
 import { MarketPair, TickerSnapshot } from '../../core/models/trade.models';
 import { CoinIconComponent } from '../../shared/components/coin-icon/coin-icon';
 
+type Filter = 'all' | 'gainers' | 'losers' | 'starred';
 type SortKey = 'name' | 'price' | 'change' | 'volume';
+
+const STAR_KEY = 'blockvision.starred';
+
+function loadStarred(): string[] {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STAR_KEY) ?? '[]');
+    return Array.isArray(raw) ? raw.filter((s) => typeof s === 'string') : [];
+  } catch {
+    return [];
+  }
+}
 
 interface CoinRow {
   pair: MarketPair;
@@ -28,6 +40,14 @@ export class CoinsPage implements OnInit, OnDestroy {
   readonly query = signal('');
   readonly sortKey = signal<SortKey>('volume');
   readonly sortDir = signal<'asc' | 'desc'>('desc');
+  readonly filter = signal<Filter>('all');
+  readonly starred = signal<string[]>(loadStarred());
+  readonly filters: { id: Filter; label: string }[] = [
+    { id: 'all', label: 'All' },
+    { id: 'gainers', label: 'Gainers' },
+    { id: 'losers', label: 'Losers' },
+    { id: 'starred', label: 'Starred' },
+  ];
 
   readonly rows = computed<CoinRow[]>(() => {
     const q = this.query().trim().toLowerCase();
@@ -44,6 +64,16 @@ export class CoinsPage implements OnInit, OnDestroy {
           row.pair.label.toLowerCase().includes(q) ||
           row.pair.symbol.toLowerCase().includes(q),
       );
+    }
+
+    const filter = this.filter();
+    if (filter === 'gainers') {
+      list = list.filter((row) => (row.tick?.priceChangePercent ?? 0) > 0);
+    } else if (filter === 'losers') {
+      list = list.filter((row) => (row.tick?.priceChangePercent ?? 0) < 0);
+    } else if (filter === 'starred') {
+      const starred = this.starred();
+      list = list.filter((row) => starred.includes(row.pair.symbol));
     }
 
     const key = this.sortKey();
@@ -73,6 +103,13 @@ export class CoinsPage implements OnInit, OnDestroy {
     }
     this.sortKey.set(key);
     this.sortDir.set(key === 'name' ? 'asc' : 'desc');
+  }
+
+  toggleStar(symbol: string): void {
+    this.starred.update((list) =>
+      list.includes(symbol) ? list.filter((s) => s !== symbol) : [...list, symbol],
+    );
+    localStorage.setItem(STAR_KEY, JSON.stringify(this.starred()));
   }
 
   openCharts(symbol: string): void {

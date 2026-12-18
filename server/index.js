@@ -270,7 +270,11 @@ app.post('/api/analyze', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`BlockVision API listening on http://localhost:${PORT}`);
-  console.log(`GraphQL ready at http://localhost:${PORT}/graphql`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`BlockVision API listening on http://localhost:${PORT}`);
+    console.log(`GraphQL ready at http://localhost:${PORT}/graphql`);
+  });
+}
+
+export default app;

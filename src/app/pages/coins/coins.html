@@ -21,6 +21,13 @@
         (ngModelChange)="query.set($event)"
       />
     </label>
+    <div class="sorts" role="group" aria-label="Filter coins">
+      @for (f of filters; track f.id) {
+        <button type="button" [class.active]="filter() === f.id" (click)="filter.set(f.id)">
+          {{ f.label }}
+        </button>
+      }
+    </div>
     <div class="sorts" role="group" aria-label="Sort coins">
       <button type="button" [class.active]="sortKey() === 'volume'" (click)="setSort('volume')">
         Volume
@@ -51,11 +58,23 @@
     @for (row of rows(); track row.pair.symbol; let i = $index) {
       <article class="row" role="row" [style.--i]="i">
         <div class="coin" role="cell">
-          <app-coin-icon [symbol]="row.pair.base" [size]="34" />
-          <div>
-            <strong>{{ row.pair.base }}</strong>
-            <small>{{ row.pair.label }}</small>
-          </div>
+          <button
+            type="button"
+            class="star"
+            [class.on]="starred().includes(row.pair.symbol)"
+            [attr.aria-label]="'Star ' + row.pair.label"
+            [attr.aria-pressed]="starred().includes(row.pair.symbol)"
+            (click)="toggleStar(row.pair.symbol)"
+          >
+            ★
+          </button>
+          <a class="coin-link" [routerLink]="['/coins', row.pair.symbol]">
+            <app-coin-icon [symbol]="row.pair.base" [size]="34" />
+            <div>
+              <strong>{{ row.pair.base }}</strong>
+              <small>{{ row.pair.label }}</small>
+            </div>
+          </a>
         </div>
         <div class="price" role="cell">
           {{ row.tick?.price ? (row.tick!.price | currency: 'USD' : 'symbol' : '1.2-6') : '—' }}
@@ -74,12 +93,13 @@
           {{ row.tick?.quoteVolume ? (row.tick!.quoteVolume | number: '1.0-0') : '—' }}
         </div>
         <div class="actions" role="cell">
+          <a class="text" [routerLink]="['/coins', row.pair.symbol]">Details</a>
           <button type="button" class="text" (click)="openCharts(row.pair.symbol)">Chart</button>
           <button type="button" class="text" (click)="openLive(row.pair.symbol)">Live</button>
         </div>
       </article>
     } @empty {
-      <p class="empty">No coins match “{{ query() }}”.</p>
+      <p class="empty">{{ filter() === 'starred' && !query() ? 'Star a coin to pin it here.' : 'No coins match this filter.' }}</p>
     }
   </div>
 
