@@ -4,9 +4,13 @@ Live crypto trading desk built with Angular 22. It shows real-time Binance price
 
 **Live demo: https://blockvision-sage.vercel.app**
 
-![Coin detail page for Ethereum with a candlestick chart and stat cards](docs/coin-detail.png)
+Coin page: switching ranges, chart types and overlays.
 
-![Coins list with search, filters and sorting](docs/coins.png)
+![Coin detail page for Ethereum cycling through ranges, chart types and overlays](docs/coin-detail.gif)
+
+Coins list: filters, sorting, search, then into a coin.
+
+![Coins list with gainers and losers filters, sorting and search](docs/coins.gif)
 
 ## What it does
 
